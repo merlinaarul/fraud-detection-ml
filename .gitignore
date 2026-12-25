@@ -19,7 +19,7 @@ env/
 htmlcov/
 
 #Dataset
-data/
+/data/
 
 #MLflow
 mlruns/

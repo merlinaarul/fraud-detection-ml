@@ -188,7 +188,7 @@ browser without installing any dependencies.
 | GET | /health | Check API availability |
 | POST | /predict | Predict whether a transaction is fraudulent |
 
-Example request using synthetic input values:
+Example of legitimate transaction request using synthetic input values:
 
 ```json
 {
@@ -209,6 +209,31 @@ Example response:
 {
     "prediction": 0,
     "message": "the transaction is normal"
+}
+```
+Example of Suspected Fraud request using synthetic input values :
+
+Request:
+
+```json
+{
+    "Time": 20000.0,
+    "Features": [
+        -5.0, 3.0, -7.0, 4.0, -3.0, -1.0, -5.0,
+        2.0, -3.0, -5.0, 4.0, -7.0, 0.0, -6.0,
+        2.0, -4.0, -7.0, 0.0, 1.0, 1.0, 0.0,
+        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    ],
+    "Amount": 200.0
+}
+```
+
+Expected response (HTTP 200):
+
+```json
+{
+    "prediction": 1,
+    "message": "suspected fraud"
 }
 ```
 
@@ -304,4 +329,3 @@ Future improvements include:
 **Merlina Arul**
 
 Computer Science Engineering Student
-

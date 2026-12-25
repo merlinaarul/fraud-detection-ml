@@ -85,22 +85,8 @@ balanced class weights.
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-    A[Credit Card Dataset] --> B[Data Preprocessing]
-    B --> C[Isolation Forest]
-    B --> D[Autoencoder]
-    B --> E[Random Forest]
-    C --> F[Model Evaluation]
-    D --> F
-    E --> F
-    F --> G[MLflow Experiment Tracking]
-    F --> H[Selected Random Forest]
-    H --> I[Joblib Artifacts]
-    I --> J[FastAPI]
-    J --> K[Docker]
-    K --> L[Render Cloud Deployment]
-```
+Data Preprocessing → Model Training → Model Evaluation
+→ Model Serialization → FastAPI → Docker → Render
 
 ## Notebooks
 
@@ -251,18 +237,12 @@ and verifies the Docker build on pushes and pull requests
 targeting the main branch.
 
 Render is configured to automatically deploy updates
-after successful CI checks.
+after successful CI checks
 
-```mermaid
-flowchart TD
-    A[Git Push] --> B[GitHub Actions]
-    B --> C[Install Dependencies]
-    C --> D[Run Automated Tests]
-    D --> E[Build Docker Image]
-    E -->|Success| F[Render Deployment]
-    D -->|Failure| G[Deployment Blocked]
-    E -->|Failure| G
-```
+- **Continuous Integration:** GitHub Actions automatically
+  runs API tests and verifies the Docker build.
+- **Continuous Deployment:** Render automatically deploys
+  the application after successful CI checks.
 
 ## Reproducing Model Experiments
 

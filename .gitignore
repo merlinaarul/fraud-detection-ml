@@ -1,0 +1,52 @@
+#Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+#Virtual environments
+.venv/
+venv/
+env/
+
+#Jupyter Notebook
+.iypnb_checkpoints/
+
+#Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+#Dataset
+data/
+
+#MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+
+#Model artifacts
+artifacts/*
+!artifacts/random_forest.joblib
+!artifacts/scaler.joblib
+
+#Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+#Logs
+.log
+
+#IDE
+.idea/
+.vscode/
+
+#Operating system
+.DS_Store
+Thumbs.db
+
+.ipynb_checkpoints/
